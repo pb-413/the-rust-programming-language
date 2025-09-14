@@ -58,7 +58,81 @@ fn vectors_guide() {
     ];
 }
 
+// 8.2 Storing UTF-8 Encoded Text with Strings.
+
+fn strings_guide() {
+    // Creation
+    let mut s = String::new();
+
+    let data = "content";
+    let s = data.to_string();
+
+    // The following are logically similar.
+    // Choosing between them is a matter of
+    // readability/style-preference.
+    let s = "initial contents".to_string();
+    let s = String::from("initial contents");
+
+    // UTF-8 Encoding enables encoded values
+    let hello = String::from("Hello");
+    let hello = String::from("こんにちは");
+    let hello = String::from("Hola");
+    let hello = String::from("السلام عليكم");
+
+    // Updating
+    let mut s1 = String::from("foo");
+    let s2 = "bar";
+    s1.push_str(s2); // function does not take ownership
+    println!("s2 is {s2}"); // so s2 is still available here
+
+    let mut s = String::from("lo");
+    s.push('l');
+
+    // Concatenation
+    let s1 = String::from("Hello, ");
+    let s2 = String::from("world!");
+    let s3 = s1 + &s2; // note s1 has been moved here and can no longer be used
+                       // signature of add:
+                       // fn add(self, s: &str) -> String {
+
+    let s1 = String::from("tic");
+    let s2 = String::from("tac");
+    let s3 = String::from("toe");
+    // let s = s1 + "-" + &s2 + "-" + &s3; // getting to be a little much
+    // For multiple strings, try the format! macro
+    let s = format!("{s1}-{s2}-{s3}");
+
+    // Indexing into Strings
+    let s1 = String::from("hi");
+    // let h = s1[0];
+    // error: the type `str` cannot be indexed by `{integer}`
+    // string indices are ranges of `usize`
+
+    // A UTF-8 encoded string contains bytes
+    // Sometimes, a character in the string needs
+    // more than one byte to represent it.
+    // If we allowed integer indexes, some results wouldn't make sense.
+
+    let hello = "Здравствуйте";
+
+    let s = &hello[0..4]; // valid; grabs "Зд"
+                          // let s = &hello[0..1]
+                          // would crash your program!
+
+    // Be explicit: as for chars or bytes
+    for c in "Зд".chars() {
+        println!("{c}"); // Unicode scalar values
+    }
+    for b in "Зд".bytes() {
+        println!("{b}"); // bytes
+    }
+    // Graphine clusters are not supported by the standard lib
+    // Check out the docs for support like `contains` and `replace`
+    // to help you work with Strings!
+}
+
 fn main() {
     // println!("Hello, world!");
-    vectors_guide();
+    // vectors_guide();
+    strings_guide();
 }
