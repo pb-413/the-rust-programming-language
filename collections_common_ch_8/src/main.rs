@@ -131,8 +131,67 @@ fn strings_guide() {
     // to help you work with Strings!
 }
 
+// 8.3 Storing Keys with Associated Values in Hash Maps
+
+fn hash_maps_guide() {
+    // Creation
+    use std::collections::HashMap;
+
+    let mut scores = HashMap::new();
+    scores.insert(String::from("Yellow"), 50);
+    scores.insert(String::from("Blue"), 10);
+
+    // Reading / Accessing
+    let team_name = String::from("Blue");
+    let score = scores.get(&team_name).copied().unwrap_or(0);
+    println!("The {team_name} has a score of {score}");
+
+    for (key, value) in &scores {
+        println!("{key}: {value}");
+    }
+
+    // Ownership
+    let field_name = String::from("Favorite color");
+    let field_value = String::from("Blue");
+
+    let mut map = HashMap::new();
+    map.insert(field_name, field_value);
+    // field_name and field_value are invalid at this point, try using them and
+    // see what compiler error you get!
+    // println!("Created hashmap with key {field_name} and value {field_value}"); // value borrowed here after move
+
+    // Updating
+    // Update - Overwrite/Replace
+    let mut scores = HashMap::new();
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Blue"), 25);
+    println!("{scores:?}"); // 25
+
+    // Update - Insert, but don't replace
+    let mut scores = HashMap::new();
+    scores.insert(String::from("Blue"), 10);
+
+    scores.entry(String::from("Yellow")).or_insert(50);
+    scores.entry(String::from("Blue")).or_insert(50);
+
+    println!("{scores:?}"); //Y:50, B:10
+
+    // Update - Combine values
+    let text = "hello world wonderful world";
+
+    let mut map = HashMap::new();
+
+    for word in text.split_whitespace() {
+        let count = map.entry(word).or_insert(0);
+        *count += 1; //de-reference the borrow to get (and edit) underlying value
+    }
+
+    println!("{map:?}");
+}
+
 fn main() {
     // println!("Hello, world!");
     // vectors_guide();
-    strings_guide();
+    // strings_guide();
+    hash_maps_guide();
 }
